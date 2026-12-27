@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Tasarımının Temelleri — CSS &amp; JavaScript Sınav Rehberi</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body class="course-css">
+  <div class="app-shell">
+    <!-- Üst Başlık Çubuğu -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menuToggleBtn" class="icon-btn" type="button" aria-label="Konu menüsünü aç veya kapat" aria-expanded="true" aria-controls="sidebar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="brand">
+          <span class="brand-title">Sınav Rehberi</span>
+          <span class="brand-sub">CSS (s. 1–131) &bull; JS (s. 1–45)</span>
+        </div>
+      </div>
+
+      <nav class="course-tabs" aria-label="Ders seçimi">
+        <button type="button" class="course-tab is-active" data-course="css" id="tabCss">
+          <span class="dot dot-css"></span>CSS <span class="tab-pages">s. 1–131</span>
+        </button>
+        <button type="button" class="course-tab" data-course="js" id="tabJs">
+          <span class="dot dot-js"></span>JavaScript <span class="tab-pages">s. 1–45</span>
+        </button>
+      </nav>
+
+      <div class="topbar-progress" title="Genel ilerleme">
+        <span id="topProgressText" class="progress-text">0 / 0</span>
+        <div class="progress-track" aria-hidden="true">
+          <div id="topProgressBar" class="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mod Alt Sekmeleri -->
+    <div class="mode-bar" role="tablist" aria-label="Çalışma modu">
+      <button type="button" class="mode-tab is-active" role="tab" aria-selected="true" data-mode="study" id="modeStudy">
+        Konu Anlatımı
+      </button>
+      <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="quiz" id="modeQuiz">
+        Pekiştirme Testi
+      </button>
+      <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="cards" id="modeCards">
+        Bilgi Kartları
+      </button>
+    </div>
+
+    <!-- Ana İçerik Alanı -->
+    <div class="workspace">
+      <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+      <!-- Sol Konu Menüsü -->
+      <aside id="sidebar" class="sidebar" aria-label="Konu listesi">
+        <div class="sidebar-section">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="searchInput" type="search" placeholder="Konu, kod veya sayfa ara (ör. s. 88)..." aria-label="Konu içi hızlı arama">
+            <button id="clearSearchBtn" class="clear-btn" type="button" aria-label="Aramayı temizle" hidden>&times;</button>
+          </div>
+
+          <div class="filter-row" role="group" aria-label="Konu filtreleri">
+            <button type="button" class="filter-chip is-active" data-filter="all">Tümü</button>
+            <button type="button" class="filter-chip" data-filter="pending">Kalanlar</button>
+            <button type="button" class="filter-chip" data-filter="exam">Sınav Notları</button>
+          </div>
+
+          <div id="searchMeta" class="search-meta" hidden></div>
+        </div>
+
+        <div id="courseProgressBox" class="sidebar-progress">
+          <div class="sidebar-progress-head">
+            <span id="courseProgressLabel">CSS İlerlemesi</span>
+            <span id="courseProgressPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="courseProgressBar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <nav id="topicNav" class="topic-nav" aria-label="Başlıklar"></nav>
+
+        <div class="sidebar-footer">
+          <button id="resetProgressBtn" type="button" class="ghost-btn danger-hover">İlerlemeyi Sıfırla</button>
+        </div>
+      </aside>
+
+      <!-- Sağ Çalışma Alanı -->
+      <main id="mainContent" class="main-content" tabindex="-1">
+        <div id="contentInner" class="content-inner"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Klasik Script Sırası (file:// uyumlu, modül/fetch yok) -->
+  <script src="js/namespace.js?v=1"></script>
+  <script src="js/data-css-1.js?v=2"></script>
+  <script src="js/data-css-2.js?v=2"></script>
+  <script src="js/data-css-3.js?v=2"></script>
+  <script src="js/data-css-4.js?v=2"></script>
+  <script src="js/data-css-5.js?v=2"></script>
+  <script src="js/data-js-1.js?v=2"></script>
+  <script src="js/data-js-2.js?v=2"></script>
+  <script src="js/data-js-3.js?v=2"></script>
+  <script src="js/data-practice.js?v=1"></script>
+  <script src="js/syntax.js?v=1"></script>
+  <script src="js/playgrounds.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>
